@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Empleados</title>
+    <link rel="stylesheet" href="misEstilos.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Gestión de Empleados</h1>
+    </header>
+    <main>
+      <section id="employee-form">
+        <h2>Empleado</h2>
+        <form id="add-employee-form">
+          <label for="legajo">Legajo:</label>
+          <input type="text" id="txtLegajo" required />
+          <label for="nombre">Nombre:</label>
+          <input type="text" id="txtNombre" required />
+          <label for="apellido">Apellido:</label>
+          <input type="text" id="txtApellido" required />
+          <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+          <input type="date" id="txtFechaNacimiento" required />
+          <label for="cargo">Cargo:</label>
+          <input type="text" id="txtCargo" required />
+
+          <div class="button-container">
+            <button onclick="agregarEmpleado()" type="button">
+              Agregar nuevo
+            </button>
+            <button onclick="mostrarEmpleados()" type="button">
+              Todos los empleados
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>&copy; 2025 Gestión de Empleados</p>
+    </footer>
+    <script src="index.js"></script>
+  </body>
+</html>
