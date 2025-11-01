@@ -37,9 +37,16 @@ input[type="number"],
 input[type="date"] {
   width: 100%;
   padding: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 5px;
   border: 1px solid #ccc;
   border-radius: 4px;
+}
+
+.error-message {
+  color: red;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 10px;
 }
 
 button {

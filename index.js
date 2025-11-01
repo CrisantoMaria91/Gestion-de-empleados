@@ -1,5 +1,26 @@
 let empleados = [];
 
+// Función para limpiar mensaje de error cuando se escribe en un campo
+function limpiarError(inputId, errorId) {
+  let input = document.getElementById(inputId);
+  let errorSpan = document.getElementById(errorId);
+  
+  input.addEventListener('input', function() {
+    if(this.value !== '') {
+      errorSpan.textContent = '';
+    }
+  });
+}
+
+// Agregar los eventos a cada campo
+window.onload = function() {
+  limpiarError('txtLegajo', 'errorLegajo');
+  limpiarError('txtNombre', 'errorNombre');
+  limpiarError('txtApellido', 'errorApellido');
+  limpiarError('txtFechaNacimiento', 'errorFecha');
+  limpiarError('txtCargo', 'errorCargo');
+};
+
 function Empleado(legajo, nombre, apellido, fechaNacimiento, cargo) {
   this.legajo = legajo;
   this.nombre = nombre;
@@ -9,12 +30,51 @@ function Empleado(legajo, nombre, apellido, fechaNacimiento, cargo) {
 }
 
 function agregarEmpleado() {
+  // Obtener los valores de los campos
   let legajo = document.getElementById("txtLegajo").value;
   let nombre = document.getElementById("txtNombre").value;
   let apellido = document.getElementById("txtApellido").value;
   let fechaNacimiento = document.getElementById("txtFechaNacimiento").value;
   let cargo = document.getElementById("txtCargo").value;
 
+  // Limpiar mensajes de error anteriores
+  document.getElementById("errorLegajo").textContent = "";
+  document.getElementById("errorNombre").textContent = "";
+  document.getElementById("errorApellido").textContent = "";
+  document.getElementById("errorFecha").textContent = "";
+  document.getElementById("errorCargo").textContent = "";
+
+  // Variable para controlar si hay errores
+  let hayErrores = false;
+
+  // Verificar cada campo y mostrar mensaje si está vacío
+  if (legajo == "") {
+    document.getElementById("errorLegajo").textContent = "Por favor, ingrese el legajo";
+    hayErrores = true;
+  }
+  if (nombre == "") {
+    document.getElementById("errorNombre").textContent = "Por favor, ingrese el nombre";
+    hayErrores = true;
+  }
+  if (apellido == "") {
+    document.getElementById("errorApellido").textContent = "Por favor, ingrese el apellido";
+    hayErrores = true;
+  }
+  if (fechaNacimiento == "") {
+    document.getElementById("errorFecha").textContent = "Por favor, ingrese la fecha";
+    hayErrores = true;
+  }
+  if (cargo == "") {
+    document.getElementById("errorCargo").textContent = "Por favor, ingrese el cargo";
+    hayErrores = true;
+  }
+
+  // Si hay errores, no continuamos
+  if (hayErrores) {
+    return;
+  }
+
+  // Si todos los campos están completos, crear y agregar el empleado
   let empleado = new Empleado(legajo, nombre, apellido, fechaNacimiento, cargo);
   empleados.push(empleado);
 
